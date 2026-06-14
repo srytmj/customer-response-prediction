@@ -44,7 +44,7 @@ Dataset terdiri dari 16 atribut awal. Rincian selengkapnya disajikan pada Tabel 
 | 15 | `sleep_quality` | Kategorikal Ordinal | Kategori kualitas tidur: Poor, Fair, Good |
 | 16 | `digital_wellbeing_flag` | Kategorikal Nominal | **Variabel target**: Healthy, Moderate, At Risk |
 
-Distribusi variabel target `digital_wellbeing_flag` tidak seimbang: kelas *Moderate* mendominasi dengan 746 sampel (62.2%), diikuti *Healthy* sebanyak 364 sampel (30.3%), dan *At Risk* sebanyak 90 sampel (7.5%). Kondisi *imbalanced class* ini ditangani melalui parameter `class_weight='balanced'` pada saat training model (NB5).
+Distribusi variabel target `digital_wellbeing_flag` tidak seimbang: kelas *Moderate* mendominasi dengan 743 sampel (61.9%), diikuti *Healthy* sebanyak 306 sampel (25.5%), dan *At Risk* sebanyak 151 sampel (12.6%). Kondisi *imbalanced class* ini ditangani melalui parameter `class_weight='balanced'` pada saat training model (NB5).
 
 ---
 
@@ -112,7 +112,7 @@ Model prediksi diimplementasikan dalam bentuk aplikasi web interaktif menggunaka
 
 Penelitian ini menggunakan teknik **Hold-out Sampling** dengan proporsi **80:20**, yaitu 80% data digunakan sebagai data latih (*training set*) dan 20% sebagai data uji (*test set*). Dari total 1.200 sampel, pembagian ini menghasilkan 960 sampel pada data latih dan 240 sampel pada data uji.
 
-Rasio 80:20 dipilih berdasarkan pertimbangan berikut. Pertama, dengan jumlah sampel sebesar 1.200, porsi 80% sudah cukup memberikan volume data yang memadai bagi model untuk mempelajari pola antar fitur secara representatif. Kedua, porsi uji sebesar 20% (240 sampel) menghasilkan set evaluasi yang cukup besar untuk menghasilkan estimasi performa yang stabil, termasuk untuk kelas minoritas *At Risk* yang hanya memiliki 90 sampel di keseluruhan dataset.
+Rasio 80:20 dipilih berdasarkan pertimbangan berikut. Pertama, dengan jumlah sampel sebesar 1.200, porsi 80% sudah cukup memberikan volume data yang memadai bagi model untuk mempelajari pola antar fitur secara representatif. Kedua, porsi uji sebesar 20% (240 sampel) menghasilkan set evaluasi yang cukup besar untuk menghasilkan estimasi performa yang stabil, termasuk untuk kelas minoritas *At Risk* yang hanya memiliki 151 sampel di keseluruhan dataset.
 
 Pembagian data dilakukan menggunakan `train_test_split` dari Scikit-learn dengan parameter `stratify=y`, yang memastikan proporsi ketiga kelas target tetap proporsional pada kedua subset data. Tanpa stratifikasi, sampel kelas *At Risk* yang hanya berjumlah 90 data berisiko tidak terwakili secara proporsional, yang dapat menyebabkan bias pada evaluasi model. Rincian distribusi kelas pada masing-masing subset disajikan pada Tabel 3.3.
 
@@ -120,9 +120,9 @@ Pembagian data dilakukan menggunakan `train_test_split` dari Scikit-learn dengan
 
 | Subset | Total Sampel | Healthy (0) | Moderate (1) | At Risk (2) |
 |---|---|---|---|---|
-| Training Set | 960 | 291 (30.3%) | 597 (62.2%) | 72 (7.5%) |
-| Test Set | 240 | 73 (30.4%) | 149 (62.1%) | 18 (7.5%) |
-| **Total** | **1.200** | **364 (30.3%)** | **746 (62.2%)** | **90 (7.5%)** |
+| Training Set | 960 | 245 (25.5%) | 594 (61.9%) | 121 (12.6%) |
+| Test Set | 240 | 61 (25.4%) | 149 (62.1%) | 30 (12.5%) |
+| **Total** | **1.200** | **306 (25.5%)** | **743 (61.9%)** | **151 (12.6%)** |
 
 ### 3.3.2 Validasi Silang dengan K-Fold
 

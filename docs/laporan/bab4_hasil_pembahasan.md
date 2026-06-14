@@ -12,9 +12,9 @@ Variabel target yang diprediksi adalah `digital_wellbeing_flag` dengan tiga kate
 
 | Kelas | Label | Jumlah Sampel | Proporsi |
 |---|---|---|---|
-| Healthy | 0 | 364 | 30.3% |
-| Moderate | 1 | 746 | 62.2% |
-| At Risk | 2 | 90 | 7.5% |
+| Healthy | 0 | 306 | 25.5% |
+| Moderate | 1 | 743 | 61.9% |
+| At Risk | 2 | 151 | 12.6% |
 
 ![Distribusi Kelas Target](../images/distribusi_kelas_target.png)
 
@@ -122,7 +122,7 @@ Distribusi *feature importance* yang proporsional dan tidak didominasi oleh satu
 
 ### 4.2.3 Pemilihan Algoritma Random Forest
 
-Pemilihan algoritma Random Forest didasarkan pada beberapa pertimbangan teknis. Sebagai metode *ensemble* berbasis *bagging* dari sejumlah *decision tree*, Random Forest memiliki mekanisme bawaan untuk mengurangi *variance* dan mencegah *overfitting* (Breiman, 2001). Penggunaan parameter `class_weight='balanced'` juga memungkinkan model untuk memberikan bobot proporsional terhadap kelas minoritas (*At Risk*) yang hanya memiliki 90 sampel dari total 1.200 data, sehingga mengurangi bias prediksi terhadap kelas mayoritas (*Moderate*).
+Pemilihan algoritma Random Forest didasarkan pada beberapa pertimbangan teknis. Sebagai metode *ensemble* berbasis *bagging* dari sejumlah *decision tree*, Random Forest memiliki mekanisme bawaan untuk mengurangi *variance* dan mencegah *overfitting* (Breiman, 2001). Penggunaan parameter `class_weight='balanced'` juga memungkinkan model untuk memberikan bobot proporsional terhadap kelas minoritas (*At Risk*) yang hanya memiliki 151 sampel dari total 1.200 data, sehingga mengurangi bias prediksi terhadap kelas mayoritas (*Moderate*).
 
 Dibandingkan dengan algoritma klasifikasi lain seperti *Support Vector Machine* (SVM) atau *Logistic Regression*, Random Forest menawarkan keunggulan berupa kemampuan menangani hubungan non-linear antar fitur tanpa memerlukan asumsi distribusi data, serta kemampuan menghasilkan *feature importance* yang dapat diinterpretasikan secara langsung untuk keperluan analisis domain (Liaw & Wiener, 2002).
 

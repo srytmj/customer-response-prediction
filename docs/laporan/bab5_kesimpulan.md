@@ -9,7 +9,7 @@
 
 Berdasarkan hasil penelitian yang telah diuraikan, dapat ditarik kesimpulan sebagai berikut.
 
-Dataset *Teen Mental Health Dataset* terdiri dari 1.200 sampel dengan 16 atribut yang mencakup variabel demografis, perilaku digital, dan indikator psikologis remaja usia 13 hingga 19 tahun. Dataset bersifat sintetis, bebas dari *missing value* dan duplikat, namun memiliki distribusi kelas yang tidak seimbang dengan dominasi kelas *Moderate* sebesar 62.2%.
+Dataset *Teen Mental Health Dataset* terdiri dari 1.200 sampel dengan 16 atribut yang mencakup variabel demografis, perilaku digital, dan indikator psikologis remaja usia 13 hingga 19 tahun. Dataset bersifat sintetis, bebas dari *missing value* dan duplikat, namun memiliki distribusi kelas yang tidak seimbang dengan dominasi kelas *Moderate* sebesar 61.9%.
 
 Pipeline preprocessing yang dirancang mencakup penghapusan kolom berpotensi *data leakage*, konstruksi lima fitur baru melalui *feature engineering*, encoding variabel kategorikal, serta normalisasi menggunakan `StandardScaler` yang di-*fit* hanya pada data latih untuk menjaga validitas evaluasi.
 

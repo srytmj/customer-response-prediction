@@ -38,11 +38,17 @@ Data teks juga kita encode di sini: Label Encoding untuk `sleep_quality` yang be
 
 Setelah data bersih, kita analisis polanya secara visual.
 
-Pertama kita lihat distribusi target `digital_wellbeing_flag`. Count plot menunjukkan sebaran tiga kategori: Healthy, Moderate, dan At Risk.
+**Grafik 1: Distribusi Kelas Target**
 
-Lalu kita uji hipotesis: apakah remaja dengan status At Risk memang menghabiskan lebih banyak waktu di media sosial dibanding yang Healthy? Boxplot menunjukkan polanya cukup jelas.
+Count plot pertama menunjukkan sebaran tiga kategori target. Dari sini kita bisa langsung baca: kelas Moderate mendominasi dengan 743 remaja atau sekitar 62% dari total data. Healthy ada 306 remaja, dan At Risk ada 151 remaja. Ini penting karena distribusinya tidak seimbang - kelas At Risk jauh lebih sedikit, yang nanti jadi alasan kita pakai `class_weight='balanced'` saat training.
 
-Terakhir, kita buat heatmap korelasi untuk semua fitur numerik. Hasilnya menunjukkan korelasi kuat antara paparan layar, total screen exposure, dan indikator psikologis seperti stres, kecemasan, dan addiction level terhadap risk score.
+**Grafik 2: Boxplot Durasi Sosmed vs Status Kesejahteraan**
+
+Boxplot ini menjawab pertanyaan: apakah remaja At Risk memang lebih banyak pakai sosmed? Jawabannya iya - median durasi penggunaan sosmed di kelompok At Risk lebih tinggi dibanding Moderate dan Healthy. Polanya cukup gradual, makin berisiko makin tinggi durasinya. Ini validasi awal bahwa `daily_social_media_hours` relevan sebagai fitur prediksi.
+
+**Grafik 3: Heatmap Korelasi**
+
+Heatmap ini menunjukkan korelasi antar semua fitur numerik. Yang perlu diperhatikan: `daily_social_media_hours`, `total_screen_exposure`, dan `screen_time_before_sleep` punya korelasi positif yang cukup kuat satu sama lain - wajar karena ketiganya berkaitan dengan paparan layar. Yang menarik, fitur-fitur ini juga berkorelasi dengan `stress_level`, `anxiety_level`, dan `addiction_level`. Ini mendukung hipotesis bahwa perilaku digital berkaitan dengan kondisi psikologis remaja.
 
 Pola-pola ini yang jadi dasar kita melanjutkan ke modeling.
 
@@ -80,11 +86,21 @@ Evaluasi pada test set juga menunjukkan akurasi 100%. Ini terdengar terlalu bagu
 
 Di sini kita evaluasi model dari berbagai sudut pandang.
 
-Classification Report menunjukkan precision, recall, dan F1-score sempurna di semua kelas. Confusion Matrix memperlihatkan tidak ada satu pun prediksi yang salah pada test set.
+**Classification Report**
 
-Feature Importance menunjukkan fitur-fitur yang paling berpengaruh adalah yang berkaitan dengan perilaku layar: `daily_social_media_hours`, `total_screen_exposure`, dan `screen_time_before_sleep`. Distribusi importance-nya wajar dan relevan secara domain, tidak ada satu fitur yang mendominasi secara tidak normal yang mengindikasikan leakage.
+Precision, recall, dan F1-score sempurna di semua kelas - ketiganya 1.00. Artinya model tidak pernah salah klasifikasi satu pun dari 240 sampel test set. Ini konsisten dengan sifat dataset yang sintetis.
 
-K-Fold CV Summary juga ditampilkan ulang di sini sebagai konfirmasi tambahan - hasilnya konsisten.
+**Confusion Matrix**
+
+Matrix-nya diagonal sempurna: 61 Healthy terprediksi Healthy semua, 149 Moderate terprediksi Moderate semua, 30 At Risk terprediksi At Risk semua. Tidak ada satu pun yang salah masuk kelas lain. Kalau ada angka di luar diagonal, itu berarti ada kesalahan prediksi - tapi di sini bersih.
+
+**Grafik Feature Importance**
+
+Bar chart ini menunjukkan kontribusi relatif tiap fitur terhadap keputusan model. Yang paling berpengaruh adalah `daily_social_media_hours`, diikuti `total_screen_exposure`, `screen_time_before_sleep`, `sleep_efficiency`, dan `stress_level`. Dua dari lima besar adalah fitur buatan kita dari feature engineering - ini membuktikan bahwa rekayasa fitur yang kita lakukan di NB2 memang berkontribusi nyata. Yang perlu dilihat juga adalah distribusinya wajar, tidak ada satu fitur yang mendominasi dengan angka ekstrem yang bisa mengindikasikan leakage.
+
+**K-Fold CV Summary**
+
+Ditampilkan ulang di sini sebagai konfirmasi: rata-rata 99.69%, Fold 1 sedikit di bawah di 98.44%, empat fold lainnya 100%. Gap train-validation 0.0031 - jauh di bawah threshold 0.05.
 
 ---
 
