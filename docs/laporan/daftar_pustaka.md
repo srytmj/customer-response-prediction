@@ -1,4 +1,4 @@
-# Daftar Pustaka — BAB IV
+# Daftar Pustaka BAB IV
 
 Format: APA 7th Edition
 
@@ -20,4 +20,4 @@ Ying, X. (2019). An overview of overfitting and its solutions. *Journal of Physi
 
 > **Catatan:**
 >
-> **Levenson et al.** — ada dua paper (2016 dan 2017). Yang dikutip di BAB IV adalah versi **2017** (*Sleep* journal). Hapus entri 2016 jika tidak digunakan di bagian lain.
+> **Levenson et al.** Ada dua paper (2016 dan 2017). Yang dikutip di BAB IV adalah versi **2017** (*Sleep* journal). Hapus entri 2016 jika tidak digunakan di bagian lain.

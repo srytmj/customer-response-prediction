@@ -16,6 +16,10 @@ Variabel target yang diprediksi adalah `digital_wellbeing_flag` dengan tiga kate
 | Moderate | 1 | 746 | 62.2% |
 | At Risk | 2 | 90 | 7.5% |
 
+![Distribusi Kelas Target](../images/distribusi_kelas_target.png)
+
+**Gambar 4.1** Distribusi Kelas Target `digital_wellbeing_flag` pada Dataset
+
 ### 4.1.2 Hasil Feature Engineering
 
 Pada tahap *Data Cleaning and Feature Engineering*, dilakukan penghapusan dua kolom yaitu `platform_usage` dan `depression_label`. Kolom `depression_label` secara khusus dihapus karena teridentifikasi sebagai potensi *data leakage*, yakni variabel yang secara langsung merepresentasikan kondisi depresi remaja dan beririsan dengan konstruksi target `digital_wellbeing_flag`.
@@ -72,6 +76,10 @@ Evaluasi akhir model dilakukan pada *test set* (hold-out 20%) yang menghasilkan 
 
 *Confusion Matrix* menunjukkan bahwa seluruh 240 sampel pada *test set* berhasil diklasifikasikan dengan benar tanpa satu pun kesalahan prediksi.
 
+![Confusion Matrix](../images/confusion_matrix.png)
+
+**Gambar 4.2** *Confusion Matrix* Hasil Evaluasi Model pada *Test Set*
+
 #### 4.1.3.3 Hasil Feature Importance
 
 Analisis *feature importance* dilakukan untuk mengidentifikasi fitur-fitur yang paling berpengaruh dalam pengambilan keputusan model. Lima fitur dengan nilai *importance* tertinggi disajikan pada Tabel 4.6.
@@ -83,6 +91,10 @@ Analisis *feature importance* dilakukan untuk mengidentifikasi fitur-fitur yang 
 | 3 | `screen_time_before_sleep` | *Screen time* sebelum tidur |
 | 4 | `sleep_efficiency` | Rasio kualitas tidur (fitur turunan) |
 | 5 | `stress_level` | Tingkat stres |
+
+![Feature Importance](../images/feature_importance.png)
+
+**Gambar 4.3** Grafik *Feature Importance* Model Random Forest Classifier
 
 ---
 
@@ -98,7 +110,11 @@ Bukti bahwa model tidak sekadar menghafal data (*memorization*) ditunjukkan oleh
 
 Hasil analisis *feature importance* menunjukkan bahwa fitur-fitur yang berkaitan langsung dengan perilaku penggunaan layar mendominasi kontribusi terhadap prediksi model. Fitur `daily_social_media_hours` menempati posisi pertama, diikuti oleh `total_screen_exposure` yang merupakan fitur turunan hasil *feature engineering*. Hal ini mengkonfirmasi relevansi fitur yang dikonstruksi secara manual dalam meningkatkan daya prediksi model.
 
-Temuan ini selaras dengan berbagai studi yang telah mendokumentasikan hubungan antara intensitas penggunaan media sosial dengan kondisi kesehatan mental remaja. Twenge et al. (2018) menemukan korelasi negatif yang signifikan antara peningkatan *screen time* dan indikator kesejahteraan psikologis pada remaja Amerika Serikat.
+Temuan ini selaras dengan berbagai studi yang telah mendokumentasikan hubungan antara intensitas penggunaan media sosial dengan kondisi kesehatan mental remaja. Twenge et al. (2018) menemukan korelasi negatif yang signifikan antara peningkatan *screen time* dan indikator kesejahteraan psikologis pada remaja Amerika Serikat. Pola korelasi antar fitur tersebut juga terkonfirmasi secara visual melalui *heatmap* korelasi pada tahap EDA sebagaimana ditunjukkan pada Gambar 4.4.
+
+![Heatmap Korelasi](../images/heatmap_korelasi.png)
+
+**Gambar 4.4** *Heatmap* Korelasi Antar Fitur Numerik
 
 Fitur `sleep_efficiency` yang berada di peringkat keempat turut memperkuat temuan Levenson et al. (2017) mengenai hubungan antara penggunaan media sosial sebelum tidur dengan kualitas tidur yang buruk pada remaja, yang pada akhirnya berkontribusi terhadap memburuknya kondisi kesehatan mental secara keseluruhan.
 
@@ -132,4 +148,4 @@ Panel utama menampilkan tiga komponen visualisasi setelah tombol prediksi diteka
 
 ---
 
-**Gambar 4.1** Screenshot Tampilan Utama Dashboard Interaktif *Teen Digital Wellbeing Predictor*
+**Gambar 4.5** Screenshot Tampilan Utama Dashboard Interaktif *Teen Digital Wellbeing Predictor*

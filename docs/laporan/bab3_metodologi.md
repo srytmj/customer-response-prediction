@@ -54,11 +54,7 @@ Alur penyelesaian masalah dalam penelitian ini mengikuti kerangka CRISP-DM yang 
 
 ---
 
-*[TEMPAT DIAGRAM FLOWCHART SISTEMATIKA PENELITIAN]*
-
-*(Ganti area ini dengan gambar diagram alir proses penelitian dari `docs/flowchart.md`)*
-
----
+![Flowchart Sistematika Penelitian](../images/flowchart_pipeline.png)
 
 **Gambar 3.1** Flowchart Sistematika Penyelesaian Masalah
 
@@ -66,11 +62,11 @@ Alur penyelesaian masalah dalam penelitian ini mengikuti kerangka CRISP-DM yang 
 
 Berikut penjelasan setiap tahap dalam alur kerja tersebut.
 
-**Tahap 1 — Data Loading dan Understanding (NB1)**
+**Tahap 1: Data Loading dan Understanding (NB1)**
 
 Dataset dimuat dari file `Teen_Mental_Health.csv` menggunakan Pandas. Pada tahap ini dilakukan inspeksi awal meliputi pengecekan tipe data (`df.info()`), statistik deskriptif (`df.describe()`), jumlah *missing value* (`df.isnull().sum()`), dan deteksi duplikat (`df.duplicated().sum()`). Tahap ini menjadi dasar pengambilan keputusan pada tahap berikutnya.
 
-**Tahap 2 — Data Cleaning dan Feature Engineering (NB2)**
+**Tahap 2: Data Cleaning dan Feature Engineering (NB2)**
 
 Dua kolom dihapus pada tahap ini. Pertama, `platform_usage` dihapus karena tidak deterministik terhadap target. Kedua, `depression_label` dihapus karena teridentifikasi sebagai potensi *data leakage*, yaitu variabel yang secara langsung merepresentasikan kondisi depresi dan beririsan dengan konstruksi target `digital_wellbeing_flag`.
 
@@ -86,25 +82,25 @@ Selanjutnya, lima fitur baru diturunkan dari fitur yang telah ada sebagaimana di
 | 4 | `active_lifestyle` | `1 if physical_activity >= 1 else 0` | Flag biner penanda gaya hidup aktif secara fisik |
 | 5 | `risk_category` | Kuartil `mental_health_risk_score`: Q1≤13=Low, 14–20=Medium, >20=High | Segmentasi risiko berbasis distribusi aktual data |
 
-**Tahap 3 — Exploratory Data Analysis / EDA (NB3)**
+**Tahap 3: Exploratory Data Analysis / EDA (NB3)**
 
 EDA dilakukan untuk mengidentifikasi pola dan distribusi data secara visual. Visualisasi yang dihasilkan mencakup: (1) distribusi kelas target menggunakan *count plot*, (2) hubungan antara durasi penggunaan media sosial dengan status kesejahteraan menggunakan *boxplot*, dan (3) korelasi antar fitur numerik menggunakan *heatmap*. Temuan EDA menjadi basis justifikasi pemilihan fitur dan pendekatan pemodelan.
 
-**Tahap 4 — Preprocessing (NB4)**
+**Tahap 4: Preprocessing (NB4)**
 
 Variabel target `digital_wellbeing_flag` diubah menjadi numerik: Healthy=0, Moderate=1, At Risk=2. Kolom `social_interaction_level` yang sebelumnya belum diproses juga di-encode menggunakan Label Encoding. Kemudian, tiga kolom yang berpotensi menyebabkan *data leakage* dihapus dari fitur input: `mental_health_risk_score`, `risk_category`, dan `sleep_quality`. Hasilnya disimpan sebagai `preprocessed_data.csv` dalam kondisi belum di-*scale*, karena proses normalisasi yang benar harus dilakukan setelah pemisahan data (lihat Tahap 5). Jumlah fitur final yang digunakan sebagai input model adalah **16 fitur**.
 
-**Tahap 5 — Modeling (NB5)**
+**Tahap 5: Modeling (NB5)**
 
 Data dibagi dengan proporsi 80:20 menggunakan `train_test_split` dengan parameter `stratify=y` untuk memastikan distribusi kelas tetap proporsional. Normalisasi fitur dilakukan menggunakan `StandardScaler` yang di-*fit* **hanya pada data latih** (`X_train`), kemudian diterapkan (*transform*) pada data latih dan data uji secara terpisah. Objek *scaler* disimpan sebagai `models/scaler.pkl` untuk digunakan kembali pada tahap evaluasi dan deployment.
 
 Model yang digunakan adalah `RandomForestClassifier` dengan konfigurasi `n_estimators=100`, `random_state=42`, dan `class_weight='balanced'`. Validasi model dilakukan menggunakan `StratifiedKFold` dengan K=5. Model terlatih disimpan sebagai `models/classifier_model.pkl`.
 
-**Tahap 6 — Evaluation (NB6)**
+**Tahap 6: Evaluation (NB6)**
 
 Model dievaluasi menggunakan data uji (*hold-out test set*) yang belum pernah dilihat model selama training. Metrik evaluasi yang digunakan mencakup *Classification Report* (Accuracy, Precision, Recall, F1-Score), *Confusion Matrix*, dan analisis *Feature Importance*. Ringkasan hasil K-Fold CV juga ditampilkan ulang sebagai konfirmasi konsistensi model.
 
-**Tahap 7 — Deployment (NB7)**
+**Tahap 7: Deployment (NB7)**
 
 Model prediksi diimplementasikan dalam bentuk aplikasi web interaktif menggunakan framework Streamlit melalui `%%writefile app.py`. Fungsi `preprocess_input()` di dalam aplikasi mereplikasi seluruh pipeline feature engineering dari NB2 dan proses scaling dari NB5, memastikan data input dari pengguna diproses dalam format yang identik dengan data training. Aplikasi dapat dijalankan secara lokal dengan perintah `streamlit run app.py`.
 
@@ -135,6 +131,10 @@ Selain *hold-out test set*, penelitian ini menerapkan **Stratified K-Fold Cross-
 Penggunaan varian *Stratified* K-Fold dipilih untuk menjaga proporsi kelas tetap seimbang di setiap *fold*, mengingat adanya ketidakseimbangan kelas pada dataset (khususnya kelas *At Risk*). Implementasi menggunakan `StratifiedKFold(n_splits=5, shuffle=True, random_state=42)` dari Scikit-learn, dikombinasikan dengan `cross_validate` untuk menghasilkan metrik Accuracy, F1-Score, Precision, dan Recall secara bersamaan.
 
 Skema validasi dua lapis ini (K-Fold CV + hold-out test set) memastikan bahwa estimasi performa yang dilaporkan tidak mengalami *optimistic bias* akibat evaluasi pada data yang sama dengan yang digunakan saat training.
+
+![Skema K-Fold Cross-Validation](../images/skema_kfold.png)
+
+**Gambar 3.2** Skema *Stratified K-Fold Cross-Validation* dengan K=5
 
 ---
 
