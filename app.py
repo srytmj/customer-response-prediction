@@ -2,7 +2,17 @@
 import streamlit as st
 import pandas as pd
 import numpy as np
-import joblib
+try:
+    import joblib
+    print(f"joblib version: {joblib.__version__}")
+except ImportError as e:
+    import subprocess
+    import sys
+    st.error("Installing joblib...")
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "joblib==1.4.2"])
+    import joblib
+    st.success("joblib installed successfully!")
+
 import matplotlib.pyplot as plt
 
 # ─────────────────────────────────────────────
